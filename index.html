@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Chat App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+  <h1>💬 My Chat App</h1>
+
+  <input id="message" type="text" placeholder="Type a message...">
+  <button onclick="sendMessage()">Send</button>
+
+  <div id="chat"></div>
+
+  <script>
+    function sendMessage() {
+      const input = document.getElementById("message");
+      const chat = document.getElementById("chat");
+
+      if (input.value.trim() !== "") {
+        const message = document.createElement("p");
+        message.textContent = "You: " + input.value;
+        chat.appendChild(message);
+        input.value = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
